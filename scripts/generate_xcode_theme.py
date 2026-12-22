@@ -12,12 +12,10 @@ Usage:
 Output:
     xcode/DarkOrion.xccolortheme
 """
-import json
 import plistlib
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-PALETTE = ROOT / "palette/palette.json"
+from palette_utils import ROOT, hex_to_channels, load_palette, mix
+
 OUTPUT = ROOT / "xcode/DarkOrion.xccolortheme"
 
 FONT_SIZE = "12.0"
@@ -38,29 +36,8 @@ def to_rgba(hex_color: str, alpha: float = 1.0) -> str:
     Returns:
         The color formatted as "r g b a" with six decimals.
     """
-    value = hex_color.lstrip("#")
-    red, green, blue = (int(value[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    red, green, blue = (channel / 255 for channel in hex_to_channels(hex_color))
     return f"{red:.6f} {green:.6f} {blue:.6f} {alpha:.6f}"
-
-
-def mix(foreground: str, background: str, amount: float) -> str:
-    """Blend two hex colors into an opaque hex color.
-
-    Xcode has no alpha-aware selection overlay in themes, so translucent
-    colors from the palette are pre-blended against the editor background.
-
-    Args:
-        foreground: The color blended on top, "#rrggbb".
-        background: The color underneath, "#rrggbb".
-        amount: Share of the foreground, from 0 to 1.
-
-    Returns:
-        The blended color as "#rrggbb".
-    """
-    fg = [int(foreground.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-    bg = [int(background.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
-    blended = [round(f * amount + b * (1 - amount)) for f, b in zip(fg, bg)]
-    return "#" + "".join(f"{channel:02x}" for channel in blended)
 
 
 def build_syntax_colors(palette: dict) -> dict:
@@ -199,7 +176,7 @@ def build_theme(palette: dict) -> dict:
 
 def main() -> None:
     """Read the palette and write the Xcode theme file."""
-    palette = json.loads(PALETTE.read_text(encoding="utf-8"))
+    palette = load_palette()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     with OUTPUT.open("wb") as handle:
         plistlib.dump(build_theme(palette), handle, fmt=plistlib.FMT_XML, sort_keys=True)

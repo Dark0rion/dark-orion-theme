@@ -31,7 +31,15 @@ The Xcode theme is generated from `palette/palette.json` by [`scripts/generate_x
 python3 scripts/generate_xcode_theme.py
 ```
 
-It writes `xcode/DarkOrion.xccolortheme`. To test it, import the file in Xcode: Settings → Appearance → Theme → Choose… → Import…, then select **DarkOrion** under Custom. Re-import after regenerating.
+The Ghostty theme works the same way:
+
+```bash
+python3 scripts/generate_ghostty_theme.py
+```
+
+It writes `ghostty/DarkOrion`; copy it to `~/.config/ghostty/themes/` and set `theme = DarkOrion` to test it. Both generators share the helpers in `scripts/palette_utils.py`.
+
+The Xcode generator writes `xcode/DarkOrion.xccolortheme`. To test it, import the file in Xcode: Settings → Appearance → Theme → Choose… → Import…, then select **DarkOrion** under Custom. Re-import after regenerating.
 
 ## Build and install a local package
 

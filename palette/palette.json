@@ -31,7 +31,7 @@
     "comment": "#8a8a92"
   },
   "ansi": {
-    "black": "#151517",
+    "black": "#3a3a40",
     "red": "#ff7b8f",
     "green": "#8ff0b0",
     "yellow": "#e3b556",
@@ -39,7 +39,7 @@
     "magenta": "#cdbfff",
     "cyan": "#70ecfb",
     "white": "#e0e0e4",
-    "bright_black": "#525252",
+    "bright_black": "#80808a",
     "bright_red": "#fda4af",
     "bright_green": "#bbf7d0",
     "bright_yellow": "#ecc873",
