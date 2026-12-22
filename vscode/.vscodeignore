@@ -1,3 +1,5 @@
 node_modules
 .vscode
 samples/**
+images/preview-code.png
+images/palette.png

@@ -4,6 +4,12 @@ A neutral dark theme inspired by the Orion constellation: a blue primary (Rigel)
 
 A soft dark neutral background (`#151517`) with a clear role-based color structure: blue keywords, violet control flow, amber functions, teal types and light-blue variables.
 
+## Preview
+
+![Dark Orion rendered with a TypeScript sample](https://github.com/Dark0rion/dark-orion-theme/raw/HEAD/vscode/images/preview-code.png)
+
+![The Dark Orion palette as a grid of color swatches](https://github.com/Dark0rion/dark-orion-theme/raw/HEAD/vscode/images/palette.png)
+
 ## Getting started
 
 1. Install **Dark Orion** from the Extensions view (search for "Dark Orion" by JoshueDev).

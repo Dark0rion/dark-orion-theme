@@ -3,6 +3,7 @@
 ## 0.1.1
 
 - The Marketplace page now focuses on using the theme; development, packaging and publishing steps moved to the repository README.
+- Added a code preview and a palette overview to the Marketplace page.
 
 ## 0.1.0
 
