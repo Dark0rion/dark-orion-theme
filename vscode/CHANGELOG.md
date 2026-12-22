@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.1
+
+- The Marketplace page now focuses on using the theme; development, packaging and publishing steps moved to the repository README.
+
+## 0.1.0
+
+- Initial release of **Dark Orion**: soft dark neutral background (`#151517`), role-based color structure (violet control flow, blue keywords, amber functions, teal types, light-blue variables), and a matching terminal ANSI palette.

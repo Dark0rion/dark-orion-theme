@@ -1,0 +1,52 @@
+{
+  "name": "Dark Orion",
+  "description": "Single source of truth for every Dark Orion port. Hex values are lowercase.",
+  "base": {
+    "background": "#151517",
+    "sidebar": "#18181b",
+    "surface": "#1f1f23",
+    "border": "#323237",
+    "text": "#e0e0e4",
+    "text_secondary": "#a8a8ae",
+    "text_muted": "#80808a",
+    "comment": "#8a8a92"
+  },
+  "accent": {
+    "primary": "#7aa2ff",
+    "primary_fill": "#235de1",
+    "primary_fill_hover": "#3b6cf0",
+    "on_primary_fill": "#ffffff",
+    "secondary": "#e3b556"
+  },
+  "semantic": {
+    "keyword": "#7aa2ff",
+    "control_flow": "#c8a8f0",
+    "function": "#e3b556",
+    "type": "#5fd0be",
+    "variable": "#a8c8ff",
+    "constant": "#6cc3f5",
+    "string": "#e0a98a",
+    "number": "#b5d3a0",
+    "regex": "#d98b8b",
+    "comment": "#8a8a92"
+  },
+  "ansi": {
+    "black": "#151517",
+    "red": "#ff7b8f",
+    "green": "#8ff0b0",
+    "yellow": "#e3b556",
+    "blue": "#7aa2ff",
+    "magenta": "#cdbfff",
+    "cyan": "#70ecfb",
+    "white": "#e0e0e4",
+    "bright_black": "#525252",
+    "bright_red": "#fda4af",
+    "bright_green": "#bbf7d0",
+    "bright_yellow": "#ecc873",
+    "bright_blue": "#a8c0ff",
+    "bright_magenta": "#ddd6fe",
+    "bright_cyan": "#a5f3fc",
+    "bright_white": "#fafafa"
+  },
+  "note": "Generated into vscode/themes by scripts/generate_main_theme.py. Profile c is the default; profile b uses a lighter background (#1c1c1f) and green comments."
+}

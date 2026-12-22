@@ -1,0 +1,44 @@
+{
+  "name": "dark-orion-theme",
+  "displayName": "Dark Orion",
+  "description": "A soft dark theme with a blue primary and amber functions: violet control flow, teal types, light-blue variables. Easy on the eyes, no glare.",
+  "version": "0.1.1",
+  "publisher": "JoshueDev",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark",
+    "blue",
+    "amber",
+    "neutral"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Dark Orion",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-orion-color-theme.json"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Dark0rion/dark-orion-theme.git",
+    "directory": "vscode"
+  },
+  "homepage": "https://github.com/Dark0rion/dark-orion-theme#readme",
+  "bugs": {
+    "url": "https://github.com/Dark0rion/dark-orion-theme/issues"
+  },
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0a0a0a",
+    "theme": "dark"
+  }
+}
