@@ -11,7 +11,8 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | Visual Studio Code | Available | [`vscode/`](vscode) |
 | Ghostty | Available (manual install) | [`ghostty/`](ghostty) |
 | Windows Terminal | Planned | |
-| iTerm2 / macOS Terminal | Planned | |
+| macOS Terminal | Available (manual install) | [`macos-terminal/`](macos-terminal) |
+| iTerm2 | Planned | |
 | Xcode | Available (manual install) | [`xcode/`](xcode) |
 | Visual Studio | Planned | |
 
@@ -22,6 +23,8 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 **Xcode:** download [`xcode/DarkOrion.xccolortheme`](xcode/DarkOrion.xccolortheme), then in Xcode go to Settings → Appearance → Theme → Choose… → Import… and select the file. Details in [`xcode/README.md`](xcode/README.md).
 
 **Ghostty:** download [`ghostty/DarkOrion`](ghostty/DarkOrion), copy it to `~/.config/ghostty/themes/` and add `theme = DarkOrion` to your Ghostty config. Details in [`ghostty/README.md`](ghostty/README.md).
+
+**macOS Terminal:** download [`macos-terminal/DarkOrion.terminal`](macos-terminal/DarkOrion.terminal) and double-click it. Details in [`macos-terminal/README.md`](macos-terminal/README.md).
 
 ## Palette
 
@@ -56,6 +59,7 @@ Dark Orion is shared as open source, but it keeps a personal visual style. Bug r
 dark-orion-theme/
 ├── assets/branding/   # Icon masters (SVG, PNG)
 ├── ghostty/           # Ghostty theme
+├── macos-terminal/    # macOS Terminal profile
 ├── palette/           # Shared color definitions
 ├── scripts/           # Theme and icon generators
 ├── vscode/            # VS Code extension

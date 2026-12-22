@@ -39,6 +39,14 @@ python3 scripts/generate_ghostty_theme.py
 
 It writes `ghostty/DarkOrion`; copy it to `~/.config/ghostty/themes/` and set `theme = DarkOrion` to test it. Both generators share the helpers in `scripts/palette_utils.py`.
 
+The macOS Terminal profile:
+
+```bash
+python3 scripts/generate_macos_terminal_theme.py
+```
+
+It writes `macos-terminal/DarkOrion.terminal`; double-click it to import the profile.
+
 The Xcode generator writes `xcode/DarkOrion.xccolortheme`. To test it, import the file in Xcode: Settings → Appearance → Theme → Choose… → Import…, then select **DarkOrion** under Custom. Re-import after regenerating.
 
 ## Build and install a local package
