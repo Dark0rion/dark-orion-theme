@@ -2,7 +2,7 @@
   "name": "dark-orion-theme",
   "displayName": "Dark Orion",
   "description": "A soft dark theme with a blue primary and amber functions: violet control flow, teal types, light-blue variables. Easy on the eyes, no glare.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "JoshueDev",
   "license": "MIT",
   "engines": {

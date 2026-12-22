@@ -38,7 +38,7 @@ Then generate the `.vsix` package and install it:
 ```bash
 cd vscode
 vsce package
-code --install-extension dark-orion-theme-0.1.1.vsix
+code --install-extension dark-orion-theme-0.1.2.vsix
 ```
 
 `vsce package` creates `dark-orion-theme-<version>.vsix` inside `vscode/`. If the version in `vscode/package.json` changes, use the new file name in the last command. The `.vsix` files are ignored by Git.

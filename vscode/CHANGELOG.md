@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Republished with the final Marketplace page content (README and preview images).
+
 ## 0.1.1
 
 - The Marketplace page now focuses on using the theme; development, packaging and publishing steps moved to the repository README.
