@@ -12,12 +12,14 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | Ghostty | Planned | |
 | Windows Terminal | Planned | |
 | iTerm2 / macOS Terminal | Planned | |
-| Xcode | Planned | |
+| Xcode | Available (manual install) | [`xcode/`](xcode) |
 | Visual Studio | Planned | |
 
 ## Installation
 
 **Visual Studio Code:** search for **Dark Orion** (publisher: JoshueDev) in the Extensions view, then run **Preferences: Color Theme** and select it. You can also install it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=JoshueDev.dark-orion-theme).
+
+**Xcode:** download [`xcode/DarkOrion.xccolortheme`](xcode/DarkOrion.xccolortheme), then in Xcode go to Settings → Appearance → Theme → Choose… → Import… and select the file. Details in [`xcode/README.md`](xcode/README.md).
 
 ## Palette
 
@@ -54,6 +56,7 @@ dark-orion-theme/
 ├── palette/           # Shared color definitions
 ├── scripts/           # Theme and icon generators
 ├── vscode/            # VS Code extension
+├── xcode/             # Xcode color theme
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT.md
 ├── LICENSE

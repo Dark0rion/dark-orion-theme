@@ -25,6 +25,14 @@ python3 scripts/generate_main_theme.py --profile b # lighter background, green c
 
 Requirements: Python 3.
 
+The Xcode theme is generated from `palette/palette.json` by [`scripts/generate_xcode_theme.py`](scripts/generate_xcode_theme.py):
+
+```bash
+python3 scripts/generate_xcode_theme.py
+```
+
+It writes `xcode/DarkOrion.xccolortheme`. To test it, import the file in Xcode: Settings → Appearance → Theme → Choose… → Import…, then select **DarkOrion** under Custom. Re-import after regenerating.
+
 ## Build and install a local package
 
 Requirements: [Node.js](https://nodejs.org). Install [`vsce`](https://github.com/microsoft/vscode-vsce), the VS Code extension packaging tool, globally (one time):
