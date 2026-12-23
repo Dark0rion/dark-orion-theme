@@ -9,6 +9,7 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | Tool | Status | Folder |
 |---|---|---|
 | Visual Studio Code | Available | [`ports/vscode/`](ports/vscode) |
+| Visual Studio (Windows) | Extension ready, pending Marketplace release | [`ports/visual-studio/`](ports/visual-studio) |
 | Xcode | Available (manual install) | [`ports/xcode/`](ports/xcode) |
 | Android Studio / JetBrains IDEs | Available (manual install) | [`ports/android-studio/`](ports/android-studio) |
 | Ghostty | Available (manual install) | [`ports/ghostty/`](ports/ghostty) |
@@ -66,6 +67,7 @@ dark-orion-theme/
 │   ├── android-studio/      # Android Studio / JetBrains scheme and theme plugin
 │   ├── ghostty/             # Ghostty theme
 │   ├── macos-terminal/      # macOS Terminal profile
+│   ├── visual-studio/       # Visual Studio extension (.vsix generated)
 │   ├── vscode/              # VS Code extension
 │   └── xcode/               # Xcode color theme
 ├── scripts/                 # Port generators and shared helpers
