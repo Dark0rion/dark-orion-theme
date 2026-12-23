@@ -36,7 +36,7 @@ Xcode exposes a fixed, much smaller set of syntax roles than VS Code, so a few c
 
 ## Regenerate
 
-The file is generated from [`palette/palette.json`](../palette/palette.json):
+The file is generated from [`palette/palette.json`](../../palette/palette.json):
 
 ```bash
 python3 scripts/generate_xcode_theme.py

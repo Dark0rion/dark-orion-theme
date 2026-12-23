@@ -16,7 +16,7 @@ Colors only: background, text, bold text, cursor, selection and the ANSI palette
 
 ## Regenerate
 
-The file is generated from [`palette/palette.json`](../palette/palette.json):
+The file is generated from [`palette/palette.json`](../../palette/palette.json):
 
 ```bash
 python3 scripts/generate_macos_terminal_theme.py

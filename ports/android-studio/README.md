@@ -22,7 +22,7 @@ Build it once and install it from disk:
 2. Build the plugin:
 
    ```bash
-   cd android-studio/plugin
+   cd ports/android-studio/plugin
    gradle buildPlugin
    ```
 
@@ -48,7 +48,7 @@ JetBrains IDEs have no separate attribute for control flow, so `return`, `if` an
 
 ## Regenerate
 
-The files are generated from [`palette/palette.json`](../palette/palette.json):
+The files are generated from [`palette/palette.json`](../../palette/palette.json):
 
 ```bash
 python3 scripts/generate_jetbrains_scheme.py        # DarkOrion.icls

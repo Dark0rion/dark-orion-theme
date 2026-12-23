@@ -24,7 +24,7 @@ To preview themes without editing the config, run `ghostty +list-themes`.
 
 ## Regenerate
 
-The file is generated from [`palette/palette.json`](../palette/palette.json):
+The file is generated from [`palette/palette.json`](../../palette/palette.json):
 
 ```bash
 python3 scripts/generate_ghostty_theme.py

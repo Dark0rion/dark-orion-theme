@@ -10,13 +10,13 @@ Usage:
     python3 scripts/generate_xcode_theme.py
 
 Output:
-    xcode/DarkOrion.xccolortheme
+    ports/xcode/DarkOrion.xccolortheme
 """
 import plistlib
 
 from palette_utils import ROOT, hex_to_channels, load_palette, mix
 
-OUTPUT = ROOT / "xcode/DarkOrion.xccolortheme"
+OUTPUT = ROOT / "ports/xcode/DarkOrion.xccolortheme"
 
 FONT_SIZE = "12.0"
 FONT_REGULAR = f"SFMono-Regular - {FONT_SIZE}"

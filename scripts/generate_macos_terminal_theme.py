@@ -9,7 +9,7 @@ Usage:
     python3 scripts/generate_macos_terminal_theme.py
 
 Output:
-    macos-terminal/DarkOrion.terminal
+    ports/macos-terminal/DarkOrion.terminal
 
 Install: double-click the file; Terminal imports it as a new profile.
 """
@@ -17,7 +17,7 @@ import plistlib
 
 from palette_utils import ROOT, hex_to_channels, load_palette, mix
 
-OUTPUT = ROOT / "macos-terminal/DarkOrion.terminal"
+OUTPUT = ROOT / "ports/macos-terminal/DarkOrion.terminal"
 PROFILE_NAME = "DarkOrion"
 
 # Terminal's profile key for each palette ANSI color, in palette order.

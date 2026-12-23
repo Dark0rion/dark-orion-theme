@@ -8,26 +8,26 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 
 | Tool | Status | Folder |
 |---|---|---|
-| Visual Studio Code | Available | [`vscode/`](vscode) |
-| Ghostty | Available (manual install) | [`ghostty/`](ghostty) |
-| Windows Terminal | Planned | |
-| macOS Terminal | Available (manual install) | [`macos-terminal/`](macos-terminal) |
+| Visual Studio Code | Available | [`ports/vscode/`](ports/vscode) |
+| Xcode | Available (manual install) | [`ports/xcode/`](ports/xcode) |
+| Android Studio / JetBrains IDEs | Available (manual install) | [`ports/android-studio/`](ports/android-studio) |
+| Ghostty | Available (manual install) | [`ports/ghostty/`](ports/ghostty) |
+| macOS Terminal | Available (manual install) | [`ports/macos-terminal/`](ports/macos-terminal) |
 | iTerm2 | Planned | |
-| Xcode | Available (manual install) | [`xcode/`](xcode) |
-| Android Studio / JetBrains IDEs | Available (manual install) | [`android-studio/`](android-studio) |
+| Windows Terminal | Planned | |
 | Visual Studio | Planned | |
 
 ## Installation
 
 **Visual Studio Code:** search for **Dark Orion** (publisher: JoshueDev) in the Extensions view, then run **Preferences: Color Theme** and select it. You can also install it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=JoshueDev.dark-orion-theme).
 
-**Xcode:** download [`xcode/DarkOrion.xccolortheme`](xcode/DarkOrion.xccolortheme), then in Xcode go to Settings → Appearance → Theme → Choose… → Import… and select the file. Details in [`xcode/README.md`](xcode/README.md).
+**Xcode:** download [`ports/xcode/DarkOrion.xccolortheme`](ports/xcode/DarkOrion.xccolortheme), then in Xcode go to Settings → Appearance → Theme → Choose… → Import… and select the file. Details in [`ports/xcode/README.md`](ports/xcode/README.md).
 
-**Ghostty:** download [`ghostty/DarkOrion`](ghostty/DarkOrion), copy it to `~/.config/ghostty/themes/` and add `theme = DarkOrion` to your Ghostty config. Details in [`ghostty/README.md`](ghostty/README.md).
+**Ghostty:** download [`ports/ghostty/DarkOrion`](ports/ghostty/DarkOrion), copy it to `~/.config/ghostty/themes/` and add `theme = DarkOrion` to your Ghostty config. Details in [`ports/ghostty/README.md`](ports/ghostty/README.md).
 
-**macOS Terminal:** download [`macos-terminal/DarkOrion.terminal`](macos-terminal/DarkOrion.terminal) and double-click it. Details in [`macos-terminal/README.md`](macos-terminal/README.md).
+**macOS Terminal:** download [`ports/macos-terminal/DarkOrion.terminal`](ports/macos-terminal/DarkOrion.terminal) and double-click it. Details in [`ports/macos-terminal/README.md`](ports/macos-terminal/README.md).
 
-**Android Studio / JetBrains IDEs:** download [`android-studio/DarkOrion.icls`](android-studio/DarkOrion.icls), then go to Settings → Editor → Color Scheme → gear icon → Import Scheme…. Details in [`android-studio/README.md`](android-studio/README.md).
+**Android Studio / JetBrains IDEs:** download [`ports/android-studio/DarkOrion.icls`](ports/android-studio/DarkOrion.icls), then go to Settings → Editor → Color Scheme → gear icon → Import Scheme…. Details in [`ports/android-studio/README.md`](ports/android-studio/README.md).
 
 ## Palette
 
@@ -60,14 +60,15 @@ Dark Orion is shared as open source, but it keeps a personal visual style. Bug r
 
 ```
 dark-orion-theme/
-├── android-studio/    # Android Studio / JetBrains color scheme
-├── assets/branding/   # Icon masters (SVG, PNG)
-├── ghostty/           # Ghostty theme
-├── macos-terminal/    # macOS Terminal profile
-├── palette/           # Shared color definitions
-├── scripts/           # Theme and icon generators
-├── vscode/            # VS Code extension
-├── xcode/             # Xcode color theme
+├── assets/branding/         # Icon masters (SVG, PNG)
+├── palette/                 # Shared color definitions (source of truth)
+├── ports/                   # One folder per tool
+│   ├── android-studio/      # Android Studio / JetBrains scheme and theme plugin
+│   ├── ghostty/             # Ghostty theme
+│   ├── macos-terminal/      # macOS Terminal profile
+│   ├── vscode/              # VS Code extension
+│   └── xcode/               # Xcode color theme
+├── scripts/                 # Port generators and shared helpers
 ├── CONTRIBUTING.md
 ├── DEVELOPMENT.md
 ├── LICENSE

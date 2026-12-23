@@ -6,9 +6,9 @@ A soft dark neutral background (`#151517`) with a clear role-based color structu
 
 ## Preview
 
-![Dark Orion rendered with a TypeScript sample](https://github.com/Dark0rion/dark-orion-theme/raw/HEAD/vscode/images/preview-code.png)
+![Dark Orion rendered with a TypeScript sample](https://github.com/Dark0rion/dark-orion-theme/raw/HEAD/ports/vscode/images/preview-code.png)
 
-![The Dark Orion palette as a grid of color swatches](https://github.com/Dark0rion/dark-orion-theme/raw/HEAD/vscode/images/palette.png)
+![The Dark Orion palette as a grid of color swatches](https://github.com/Dark0rion/dark-orion-theme/raw/HEAD/ports/vscode/images/palette.png)
 
 ## Getting started
 

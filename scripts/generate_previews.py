@@ -3,8 +3,8 @@
 Both images are rendered with the colors of the generated theme and palette, so they
 stay in sync with the theme:
 
-    vscode/images/preview-code.png   an editor window with a TypeScript sample
-    vscode/images/palette.png        the palette as a grid of swatches
+    ports/vscode/images/preview-code.png   an editor window with a TypeScript sample
+    ports/vscode/images/palette.png        the palette as a grid of swatches
 
 The code preview is a rendering of the theme colors, not a screenshot of VS Code.
 
@@ -18,9 +18,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-THEME = json.loads((ROOT / "vscode/themes/dark-orion-color-theme.json").read_text(encoding="utf-8"))
+THEME = json.loads((ROOT / "ports/vscode/themes/dark-orion-color-theme.json").read_text(encoding="utf-8"))
 PALETTE = json.loads((ROOT / "palette/palette.json").read_text(encoding="utf-8"))
-OUT = ROOT / "vscode/images"
+OUT = ROOT / "ports/vscode/images"
 COLORS = THEME["colors"]
 SEM = PALETTE["semantic"]
 BASE = PALETTE["base"]
@@ -166,7 +166,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     render_code().save(OUT / "preview-code.png", optimize=True)
     render_palette().save(OUT / "palette.png", optimize=True)
-    print("wrote vscode/images/preview-code.png and vscode/images/palette.png")
+    print("wrote ports/vscode/images/preview-code.png and ports/vscode/images/palette.png")
 
 
 if __name__ == "__main__":

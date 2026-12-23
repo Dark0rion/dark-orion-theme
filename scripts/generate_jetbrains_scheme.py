@@ -13,13 +13,13 @@ Usage:
     python3 scripts/generate_jetbrains_scheme.py
 
 Output:
-    android-studio/DarkOrion.icls
+    ports/android-studio/DarkOrion.icls
 """
 import xml.etree.ElementTree as ET
 
 from palette_utils import ROOT, load_palette, mix
 
-OUTPUT = ROOT / "android-studio/DarkOrion.icls"
+OUTPUT = ROOT / "ports/android-studio/DarkOrion.icls"
 SCHEME_NAME = "DarkOrion"
 
 # FONT_TYPE values used by the platform.

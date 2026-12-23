@@ -15,7 +15,7 @@ Outputs (default variant):
     assets/branding/dark-orion-icon-1024.png         rounded, transparent corners
     assets/branding/dark-orion-icon-1024-square.png  full-bleed square, opaque
     assets/branding/dark-orion-icon-256.png          README / docs size
-    vscode/images/icon.png                           128 px, required by the Marketplace
+    ports/vscode/images/icon.png                           128 px, required by the Marketplace
 
 A named variant writes dark-orion-<name>-icon-* files and skips the VS Code icon.
 """
@@ -140,7 +140,7 @@ def main():
         branding / f"{prefix}-256.png": rounded.resize((256, 256), Image.LANCZOS),
     }
     if not args.name:
-        outputs[ROOT / "vscode/images/icon.png"] = rounded.resize((128, 128), Image.LANCZOS)
+        outputs[ROOT / "ports/vscode/images/icon.png"] = rounded.resize((128, 128), Image.LANCZOS)
 
     branding.mkdir(parents=True, exist_ok=True)
     (branding / f"{prefix}.svg").write_text(build_svg(args.accent), encoding="utf-8")

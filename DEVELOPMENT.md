@@ -10,9 +10,9 @@ How to run, build and regenerate Dark Orion locally. Useful if you want to fork 
 
 ## Try the VS Code theme without installing it
 
-1. Open the `vscode/` folder in VS Code.
+1. Open the `ports/vscode/` folder in VS Code.
 2. Press `F5` to launch an Extension Development Host.
-3. In the new window, run **Preferences: Color Theme** and select **Dark Orion**. Open the files in `vscode/samples/` to check every token color.
+3. In the new window, run **Preferences: Color Theme** and select **Dark Orion**. Open the files in `ports/vscode/samples/` to check every token color.
 
 ## Regenerate the theme
 
@@ -37,7 +37,7 @@ The Ghostty theme works the same way:
 python3 scripts/generate_ghostty_theme.py
 ```
 
-It writes `ghostty/DarkOrion`; copy it to `~/.config/ghostty/themes/` and set `theme = DarkOrion` to test it. Both generators share the helpers in `scripts/palette_utils.py`.
+It writes `ports/ghostty/DarkOrion`; copy it to `~/.config/ghostty/themes/` and set `theme = DarkOrion` to test it. Both generators share the helpers in `scripts/palette_utils.py`.
 
 The Android Studio / JetBrains color scheme:
 
@@ -45,16 +45,16 @@ The Android Studio / JetBrains color scheme:
 python3 scripts/generate_jetbrains_scheme.py
 ```
 
-It writes `android-studio/DarkOrion.icls`. To test it, import it in Settings → Editor → Color Scheme → gear icon → Import Scheme…, and re-import after regenerating.
+It writes `ports/android-studio/DarkOrion.icls`. To test it, import it in Settings → Editor → Color Scheme → gear icon → Import Scheme…, and re-import after regenerating.
 
 The JetBrains theme plugin (UI theme plus the same editor scheme):
 
 ```bash
 python3 scripts/generate_jetbrains_theme_plugin.py
-cd android-studio/plugin && gradle buildPlugin
+cd ports/android-studio/plugin && gradle buildPlugin
 ```
 
-The plugin zip is written to `android-studio/plugin/build/distributions/`. Install it from disk in Settings → Plugins → gear icon → Install Plugin from Disk…
+The plugin zip is written to `ports/android-studio/plugin/build/distributions/`. Install it from disk in Settings → Plugins → gear icon → Install Plugin from Disk…
 
 The macOS Terminal profile:
 
@@ -62,9 +62,9 @@ The macOS Terminal profile:
 python3 scripts/generate_macos_terminal_theme.py
 ```
 
-It writes `macos-terminal/DarkOrion.terminal`; double-click it to import the profile.
+It writes `ports/macos-terminal/DarkOrion.terminal`; double-click it to import the profile.
 
-The Xcode generator writes `xcode/DarkOrion.xccolortheme`. To test it, import the file in Xcode: Settings → Appearance → Theme → Choose… → Import…, then select **DarkOrion** under Custom. Re-import after regenerating.
+The Xcode generator writes `ports/xcode/DarkOrion.xccolortheme`. To test it, import the file in Xcode: Settings → Appearance → Theme → Choose… → Import…, then select **DarkOrion** under Custom. Re-import after regenerating.
 
 ## Build and install a local package
 
@@ -79,10 +79,10 @@ Then generate the `.vsix` package and install it:
 ```bash
 cd vscode
 vsce package
-code --install-extension dark-orion-theme-0.1.2.vsix
+code --install-extension dark-orion-theme-0.1.3.vsix
 ```
 
-`vsce package` creates `dark-orion-theme-<version>.vsix` inside `vscode/`. If the version in `vscode/package.json` changes, use the new file name in the last command. The `.vsix` files are ignored by Git.
+`vsce package` creates `dark-orion-theme-<version>.vsix` inside `ports/vscode/`. If the version in `ports/vscode/package.json` changes, use the new file name in the last command. The `.vsix` files are ignored by Git.
 
 If the terminal says `code: command not found`, open VS Code, press `Cmd+Shift+P` (`Ctrl+Shift+P` on Windows and Linux), run **Shell Command: Install 'code' command in PATH**, and reopen the terminal. Alternatively, open the Extensions view, click the `···` menu, choose **Install from VSIX…**, and select the file.
 
@@ -102,8 +102,8 @@ To generate a variant with another accent color, for example amber:
 python3 scripts/generate_icon.py --name amber --accent "#fbbf24"
 ```
 
-Files are written to `assets/branding/`. The default variant also updates `vscode/images/icon.png` (128 px, required by the VS Code Marketplace, which does not accept SVG). A named variant only writes `dark-orion-<name>-icon-*` files.
+Files are written to `assets/branding/`. The default variant also updates `ports/vscode/images/icon.png` (128 px, required by the VS Code Marketplace, which does not accept SVG). A named variant only writes `dark-orion-<name>-icon-*` files.
 
 ## Changelog
 
-Add an entry to [`vscode/CHANGELOG.md`](vscode/CHANGELOG.md) for every change that ships in a new extension version.
+Add an entry to [`ports/vscode/CHANGELOG.md`](ports/vscode/CHANGELOG.md) for every change that ships in a new extension version.

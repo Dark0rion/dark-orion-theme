@@ -48,5 +48,5 @@
     "bright_cyan": "#a5f3fc",
     "bright_white": "#fafafa"
   },
-  "note": "Generated into vscode/themes by scripts/generate_main_theme.py. Profile c is the default; profile b uses a lighter background (#1c1c1f) and green comments."
+  "note": "Generated into ports/vscode/themes by scripts/generate_main_theme.py. Profile c is the default; profile b uses a lighter background (#1c1c1f) and green comments."
 }

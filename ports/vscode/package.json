@@ -2,7 +2,7 @@
   "name": "dark-orion-theme",
   "displayName": "Dark Orion",
   "description": "A soft dark theme with a blue primary and amber functions: violet control flow, teal types, light-blue variables. Easy on the eyes, no glare.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "JoshueDev",
   "license": "MIT",
   "engines": {
@@ -30,7 +30,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Dark0rion/dark-orion-theme.git",
-    "directory": "vscode"
+    "directory": "ports/vscode"
   },
   "homepage": "https://github.com/Dark0rion/dark-orion-theme#readme",
   "bugs": {

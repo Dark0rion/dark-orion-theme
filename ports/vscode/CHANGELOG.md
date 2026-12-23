@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Preview images on the Marketplace page now load from the new repository layout. No changes to the theme colors.
+
 ## 0.1.2
 
 - Republished with the final Marketplace page content (README and preview images).

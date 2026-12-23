@@ -10,7 +10,7 @@ Usage:
     python3 scripts/generate_main_theme.py --profile b # profile "b" (lighter background)
 
 Output:
-    vscode/themes/dark-orion-color-theme.json
+    ports/vscode/themes/dark-orion-color-theme.json
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THEMES = ROOT / "vscode/themes"
+THEMES = ROOT / "ports/vscode/themes"
 TEMPLATE = ROOT / "scripts/templates/workbench-template.json"
 OUTPUT = THEMES / "dark-orion-color-theme.json"
 

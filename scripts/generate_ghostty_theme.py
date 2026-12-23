@@ -7,11 +7,11 @@ Usage:
     python3 scripts/generate_ghostty_theme.py
 
 Output:
-    ghostty/DarkOrion
+    ports/ghostty/DarkOrion
 """
 from palette_utils import ROOT, load_palette, mix
 
-OUTPUT = ROOT / "ghostty/DarkOrion"
+OUTPUT = ROOT / "ports/ghostty/DarkOrion"
 
 # ANSI color order expected by Ghostty's `palette = N=#rrggbb` entries.
 ANSI_ORDER = [

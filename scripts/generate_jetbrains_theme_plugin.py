@@ -1,6 +1,6 @@
 """Generate the resource files of the Dark Orion JetBrains theme plugin.
 
-The plugin (android-studio/plugin) is a Gradle project with no code. It ships:
+The plugin (ports/android-studio/plugin) is a Gradle project with no code. It ships:
   - a UI theme (`.theme.json`) that appears in Settings -> Appearance -> Theme, and
   - the editor color scheme, which the theme selects automatically.
 
@@ -11,8 +11,8 @@ Usage:
     python3 scripts/generate_jetbrains_theme_plugin.py
 
 Output:
-    android-studio/plugin/src/main/resources/theme/DarkOrion.theme.json
-    android-studio/plugin/src/main/resources/theme/DarkOrion.xml
+    ports/android-studio/plugin/src/main/resources/theme/DarkOrion.theme.json
+    ports/android-studio/plugin/src/main/resources/theme/DarkOrion.xml
 """
 import json
 import xml.etree.ElementTree as ET
@@ -20,7 +20,7 @@ import xml.etree.ElementTree as ET
 from generate_jetbrains_scheme import build_scheme
 from palette_utils import ROOT, load_palette, mix
 
-RESOURCES = ROOT / "android-studio/plugin/src/main/resources/theme"
+RESOURCES = ROOT / "ports/android-studio/plugin/src/main/resources/theme"
 
 # Id of the platform theme this one inherits from (see themeProvider ids in the IDE:
 # "Islands Dark" for the Islands UI, "ExperimentalDark" for the New UI, "Darcula" for classic).
