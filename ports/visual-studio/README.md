@@ -8,7 +8,7 @@ The Dark Orion color theme for the Visual Studio IDE on Windows (2022 and 2026):
 
 ## Install
 
-From the Visual Studio Marketplace: in Visual Studio, open **Extensions → Manage Extensions**, search for **Dark Orion**, download it and restart Visual Studio.
+From the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=JoshueDev.DarkOrion): in Visual Studio, open **Extensions → Manage Extensions**, search for **Dark Orion**, download it and restart Visual Studio.
 
 Then choose **Tools → Theme → Dark Orion** (or **Tools → Options → Environment → General → Color theme**).
 

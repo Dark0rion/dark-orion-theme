@@ -9,18 +9,19 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | Tool | Status | Folder |
 |---|---|---|
 | Visual Studio Code | Available | [`ports/vscode/`](ports/vscode) |
-| Visual Studio (Windows) | Extension ready, pending Marketplace release | [`ports/visual-studio/`](ports/visual-studio) |
+| Visual Studio (Windows) | Available | [`ports/visual-studio/`](ports/visual-studio) |
 | Xcode | Available (manual install) | [`ports/xcode/`](ports/xcode) |
 | Android Studio / JetBrains IDEs | Available (manual install) | [`ports/android-studio/`](ports/android-studio) |
 | Ghostty | Available (manual install) | [`ports/ghostty/`](ports/ghostty) |
 | macOS Terminal | Available (manual install) | [`ports/macos-terminal/`](ports/macos-terminal) |
 | iTerm2 | Planned | |
 | Windows Terminal | Planned | |
-| Visual Studio | Planned | |
 
 ## Installation
 
 **Visual Studio Code:** search for **Dark Orion** (publisher: JoshueDev) in the Extensions view, then run **Preferences: Color Theme** and select it. You can also install it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=JoshueDev.dark-orion-theme).
+
+**Visual Studio (Windows, 2022 and 2026):** in Visual Studio open **Extensions → Manage Extensions**, search for **Dark Orion** (publisher: JoshueDev), install it, restart, then choose **Tools → Theme → Dark Orion**. You can also install it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=JoshueDev.DarkOrion). Details in [`ports/visual-studio/README.md`](ports/visual-studio/README.md).
 
 **Xcode:** download [`ports/xcode/DarkOrion.xccolortheme`](ports/xcode/DarkOrion.xccolortheme), then in Xcode go to Settings → Appearance → Theme → Choose… → Import… and select the file. Details in [`ports/xcode/README.md`](ports/xcode/README.md).
 

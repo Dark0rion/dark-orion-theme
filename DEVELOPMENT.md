@@ -79,7 +79,7 @@ It writes `ports/visual-studio/DarkOrion.vsix` (ignored by Git). The version com
 
 To test it, close Visual Studio, double-click the `.vsix` (or run `VSIXInstaller.exe` from `Common7\IDE`), reopen Visual Studio and choose Tools → Theme → Dark Orion. Open `ports/vscode/samples/ColorTest.cs` to check the syntax colors. The tests that compare color names with the installed Dark theme skip themselves when Visual Studio is not installed.
 
-To publish, sign in at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) with the `JoshueDev` publisher, choose **New extension → Visual Studio**, and upload the `.vsix`.
+To publish, sign in at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) with the `JoshueDev` publisher, choose **New extension → Visual Studio**, and upload the `.vsix`. Fill in the form (internal name `DarkOrion`, the overview from the port README with absolute image URLs, categories and tags). The extension is **not public after the upload**: once it validates, open it in the publisher page and make it public manually. The page is https://marketplace.visualstudio.com/items?itemName=JoshueDev.DarkOrion. To release an update, bump the version in the changelog, regenerate the `.vsix` and use **Update** on the extension.
 
 ## Build and install a local package
 
