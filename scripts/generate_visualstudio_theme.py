@@ -11,6 +11,8 @@ Usage:
 Output:
     ports/visual-studio/DarkOrion.vsix
 """
+import hashlib
+import json
 import re
 import zipfile
 from pathlib import Path
@@ -34,6 +36,9 @@ DESCRIPTION = ("A soft dark theme with a blue primary and amber functions: viole
 HOMEPAGE = "https://github.com/Dark0rion/dark-orion-theme"
 PRODUCTS = ["Microsoft.VisualStudio.Community", "Microsoft.VisualStudio.Pro", "Microsoft.VisualStudio.Enterprise"]
 VERSION_RANGE = "[17.0,19.0)"
+COMPONENT_ID = "Microsoft.VisualStudio.Component.CoreEditor"
+COMPONENT_RANGE = "[17.0,)"
+EXTENSION_DIR = r"[installdir]\Common7\IDE\Extensions\DarkOrion"
 ZIP_TIMESTAMP = (2020, 1, 1, 0, 0, 0)
 PKGDEF_NAME = "DarkOrion.pkgdef"
 
@@ -97,6 +102,12 @@ def build_manifest(version: str) -> str:
   <Installation>
 {targets}
   </Installation>
+  <Dependencies>
+    <Dependency Id="Microsoft.Framework.NDP" DisplayName="Microsoft .NET Framework" Version="[4.5,)" />
+  </Dependencies>
+  <Prerequisites>
+    <Prerequisite Id="{COMPONENT_ID}" Version="{COMPONENT_RANGE}" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.VsPackage" Path="{PKGDEF_NAME}" />
   </Assets>
@@ -110,10 +121,52 @@ def build_content_types() -> str:
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="vsixmanifest" ContentType="text/xml" />
   <Default Extension="pkgdef" ContentType="text/plain" />
+  <Default Extension="json" ContentType="application/json" />
   <Default Extension="txt" ContentType="text/plain" />
   <Default Extension="png" ContentType="application/octet-stream" />
 </Types>
 """
+
+
+def build_manifest_json(parts: dict) -> str:
+    """Write manifest.json: the version, install size and SHA-256 of every packaged file.
+
+    Args:
+        parts: Mapping of package path to file bytes (everything except the three metadata files).
+    """
+    files = [{"fileName": "/" + name, "sha256": hashlib.sha256(data).hexdigest().upper()}
+             for name, data in sorted(parts.items())]
+    manifest = {
+        "id": VSIX_ID, "version": read_version(), "type": "Vsix", "vsixId": VSIX_ID,
+        "extensionDir": EXTENSION_DIR, "files": files,
+        "installSizes": {"targetDrive": sum(len(data) for data in parts.values())},
+        "dependencies": {COMPONENT_ID: COMPONENT_RANGE},
+    }
+    return json.dumps(manifest, indent=2)
+
+
+def build_catalog_json(version: str, size: int) -> str:
+    """Write catalog.json. Visual Studio requires the prerequisite component to be listed here.
+
+    Args:
+        version: Extension version.
+        size: Total size in bytes of the packaged files.
+    """
+    catalog = {
+        "manifestVersion": "1.1",
+        "info": {"id": f"{VSIX_ID},version={version}", "manifestType": "Extension"},
+        "packages": [
+            {"id": VSIX_ID, "version": version, "type": "Vsix",
+             "payloads": [{"fileName": f"{VSIX_ID}.vsix", "size": size}],
+             "vsixId": VSIX_ID, "extensionDir": EXTENSION_DIR,
+             "installSizes": {"targetDrive": size},
+             "dependencies": {COMPONENT_ID: COMPONENT_RANGE}},
+            {"id": COMPONENT_ID, "version": "17.0", "type": "Component",
+             "localizedResources": [{"language": "en-US", "title": "Visual Studio core editor",
+                                     "description": "The Visual Studio core shell and editor."}]},
+        ],
+    }
+    return json.dumps(catalog, indent=2)
 
 
 def build_vsix(output: Path = OUTPUT) -> Path:
@@ -125,14 +178,17 @@ def build_vsix(output: Path = OUTPUT) -> Path:
     Returns:
         The path written.
     """
+    version = read_version()
     parts = {
-        "extension.vsixmanifest": build_manifest(read_version()).encode("utf-8"),
-        "[Content_Types].xml": build_content_types().encode("utf-8"),
+        "extension.vsixmanifest": build_manifest(version).encode("utf-8"),
         PKGDEF_NAME: build_pkgdef(build_categories(load_palette())).encode("utf-8-sig"),
         "License.txt": (PORT_DIR / "LICENSE.txt").read_bytes(),
         "images/icon.png": (PORT_DIR / "images/icon.png").read_bytes(),
         "images/preview.png": (PORT_DIR / "images/preview.png").read_bytes(),
     }
+    parts["manifest.json"] = build_manifest_json(parts).encode("utf-8")
+    parts["catalog.json"] = build_catalog_json(version, sum(len(d) for d in parts.values())).encode("utf-8")
+    parts["[Content_Types].xml"] = build_content_types().encode("utf-8")
     output.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for name in sorted(parts):

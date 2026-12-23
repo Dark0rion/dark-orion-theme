@@ -1,4 +1,6 @@
 """Tests for the Visual Studio extension generator."""
+import hashlib
+import json
 import re
 import sys
 import tempfile
@@ -48,11 +50,33 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual((asset.get("Type"), asset.get("Path")),
                          ("Microsoft.VisualStudio.VsPackage", "DarkOrion.pkgdef"))
 
-    def test_manifest_has_no_prerequisites(self):
-        # VSIXInstaller 18 rejects the package as "not a valid VSIX" when a
-        # Prerequisites block with a version range is present (verified by bisecting).
+    def test_manifest_declares_prerequisites(self):
+        # The Visual Studio Marketplace rejects extensions without a Prerequisites block.
         root = ET.fromstring(gen.build_manifest("0.1.0"))
-        self.assertIsNone(root.find("m:Prerequisites", NS))
+        prerequisite = root.find("m:Prerequisites/m:Prerequisite", NS)
+        self.assertEqual(prerequisite.get("Id"), "Microsoft.VisualStudio.Component.CoreEditor")
+        self.assertEqual(prerequisite.get("Version"), "[17.0,)")
+
+    def test_catalog_declares_the_required_component(self):
+        # VSIXInstaller rejects Prerequisites unless catalog.json lists the component
+        # with localized resources (verified against Visual Studio 2026).
+        catalog = json.loads(gen.build_catalog_json("0.1.0", 1234))
+        packages = {package["id"]: package for package in catalog["packages"]}
+        extension = packages[gen.VSIX_ID]
+        self.assertEqual(extension["dependencies"], {"Microsoft.VisualStudio.Component.CoreEditor": "[17.0,)"})
+        component = packages["Microsoft.VisualStudio.Component.CoreEditor"]
+        self.assertEqual(component["type"], "Component")
+        self.assertEqual(component["localizedResources"][0]["language"], "en-US")
+
+    def test_manifest_json_lists_every_file_with_its_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with zipfile.ZipFile(build(directory)) as archive:
+                listed = json.loads(archive.read("manifest.json"))["files"]
+                for entry in listed:
+                    name = entry["fileName"].lstrip("/")
+                    self.assertEqual(entry["sha256"], hashlib.sha256(archive.read(name)).hexdigest().upper(), name)
+                self.assertEqual({e["fileName"].lstrip("/") for e in listed},
+                                 set(archive.namelist()) - {"manifest.json", "catalog.json", "[Content_Types].xml"})
 
     def test_content_types_namespace(self):
         root = ET.fromstring(gen.build_content_types())
@@ -63,7 +87,8 @@ class GeneratorTests(unittest.TestCase):
             with zipfile.ZipFile(build(directory)) as archive:
                 names = set(archive.namelist())
         self.assertEqual(names, {"extension.vsixmanifest", "[Content_Types].xml", "DarkOrion.pkgdef",
-                                 "License.txt", "images/icon.png", "images/preview.png"})
+                                 "License.txt", "images/icon.png", "images/preview.png",
+                                 "manifest.json", "catalog.json"})
 
     def test_build_is_deterministic(self):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
@@ -94,9 +119,6 @@ class GeneratorTests(unittest.TestCase):
             with zipfile.ZipFile(build(directory)) as archive:
                 self.assertEqual({info.create_system for info in archive.infolist()}, {0})
 
-    def test_manifest_has_no_legacy_dependency(self):
-        root = ET.fromstring(gen.build_manifest("0.1.0"))
-        self.assertIsNone(root.find("m:Dependencies", NS))
 
 if __name__ == "__main__":
     unittest.main()
