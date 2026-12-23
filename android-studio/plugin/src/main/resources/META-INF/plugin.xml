@@ -1,0 +1,20 @@
+<idea-plugin>
+    <id>dev.joshue.darkorion</id>
+    <name>Dark Orion</name>
+    <vendor url="https://joshue.dev">JoshueDev</vendor>
+
+    <description><![CDATA[
+        A soft dark theme with a blue primary and amber functions: violet control flow, teal types
+        and light-blue variables. Easy on the eyes, no glare.<br/>
+        Includes the IDE theme and its editor color scheme, with Kotlin, Java, Android XML,
+        console and Logcat colors. Works in Android Studio, IntelliJ IDEA and other
+        IntelliJ-based IDEs.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <themeProvider id="dev.joshue.darkorion.theme" path="/theme/DarkOrion.theme.json" targetUi="islands"/>
+        <bundledColorScheme id="DarkOrion" path="/theme/DarkOrion"/>
+    </extensions>
+</idea-plugin>

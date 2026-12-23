@@ -5,3 +5,8 @@ node_modules/
 # Python
 __pycache__/
 *.pyc
+
+# Gradle (JetBrains plugin)
+.gradle/
+build/
+.intellijPlatform/

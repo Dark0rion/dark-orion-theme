@@ -39,6 +39,23 @@ python3 scripts/generate_ghostty_theme.py
 
 It writes `ghostty/DarkOrion`; copy it to `~/.config/ghostty/themes/` and set `theme = DarkOrion` to test it. Both generators share the helpers in `scripts/palette_utils.py`.
 
+The Android Studio / JetBrains color scheme:
+
+```bash
+python3 scripts/generate_jetbrains_scheme.py
+```
+
+It writes `android-studio/DarkOrion.icls`. To test it, import it in Settings → Editor → Color Scheme → gear icon → Import Scheme…, and re-import after regenerating.
+
+The JetBrains theme plugin (UI theme plus the same editor scheme):
+
+```bash
+python3 scripts/generate_jetbrains_theme_plugin.py
+cd android-studio/plugin && gradle buildPlugin
+```
+
+The plugin zip is written to `android-studio/plugin/build/distributions/`. Install it from disk in Settings → Plugins → gear icon → Install Plugin from Disk…
+
 The macOS Terminal profile:
 
 ```bash

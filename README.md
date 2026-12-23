@@ -14,6 +14,7 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | macOS Terminal | Available (manual install) | [`macos-terminal/`](macos-terminal) |
 | iTerm2 | Planned | |
 | Xcode | Available (manual install) | [`xcode/`](xcode) |
+| Android Studio / JetBrains IDEs | Available (manual install) | [`android-studio/`](android-studio) |
 | Visual Studio | Planned | |
 
 ## Installation
@@ -25,6 +26,8 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 **Ghostty:** download [`ghostty/DarkOrion`](ghostty/DarkOrion), copy it to `~/.config/ghostty/themes/` and add `theme = DarkOrion` to your Ghostty config. Details in [`ghostty/README.md`](ghostty/README.md).
 
 **macOS Terminal:** download [`macos-terminal/DarkOrion.terminal`](macos-terminal/DarkOrion.terminal) and double-click it. Details in [`macos-terminal/README.md`](macos-terminal/README.md).
+
+**Android Studio / JetBrains IDEs:** download [`android-studio/DarkOrion.icls`](android-studio/DarkOrion.icls), then go to Settings → Editor → Color Scheme → gear icon → Import Scheme…. Details in [`android-studio/README.md`](android-studio/README.md).
 
 ## Palette
 
@@ -57,6 +60,7 @@ Dark Orion is shared as open source, but it keeps a personal visual style. Bug r
 
 ```
 dark-orion-theme/
+├── android-studio/    # Android Studio / JetBrains color scheme
 ├── assets/branding/   # Icon masters (SVG, PNG)
 ├── ghostty/           # Ghostty theme
 ├── macos-terminal/    # macOS Terminal profile
