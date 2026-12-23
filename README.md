@@ -15,13 +15,15 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | Ghostty | Available (manual install) | [`ports/ghostty/`](ports/ghostty) |
 | macOS Terminal | Available (manual install) | [`ports/macos-terminal/`](ports/macos-terminal) |
 | iTerm2 | Planned | |
-| Windows Terminal | Planned | |
+| Windows Terminal (Microsoft Store) | Available (manual install) | [`ports/windows-terminal/`](ports/windows-terminal) |
 
 ## Installation
 
 **Visual Studio Code:** search for **Dark Orion** (publisher: JoshueDev) in the Extensions view, then run **Preferences: Color Theme** and select it. You can also install it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=JoshueDev.dark-orion-theme).
 
 **Visual Studio (Windows, 2022 and 2026):** in Visual Studio open **Extensions → Manage Extensions**, search for **Dark Orion** (publisher: JoshueDev), install it, restart, then choose **Tools → Theme → Dark Orion**. You can also install it from the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=JoshueDev.DarkOrion). Details in [`ports/visual-studio/README.md`](ports/visual-studio/README.md).
+
+**Windows Terminal** (the one [installed from the Microsoft Store](https://apps.microsoft.com/detail/9N0DX20HK701)): run [`ports/windows-terminal/install.ps1`](ports/windows-terminal/install.ps1), or copy [`DarkOrion.json`](ports/windows-terminal/DarkOrion.json) to `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\DarkOrion\` yourself. Then restart Windows Terminal and pick **Dark Orion** under Settings → Profiles → Appearance → Color scheme. Details in [`ports/windows-terminal/README.md`](ports/windows-terminal/README.md).
 
 **Xcode:** download [`ports/xcode/DarkOrion.xccolortheme`](ports/xcode/DarkOrion.xccolortheme), then in Xcode go to Settings → Appearance → Theme → Choose… → Import… and select the file. Details in [`ports/xcode/README.md`](ports/xcode/README.md).
 
@@ -70,6 +72,7 @@ dark-orion-theme/
 │   ├── macos-terminal/      # macOS Terminal profile
 │   ├── visual-studio/       # Visual Studio extension (.vsix generated)
 │   ├── vscode/              # VS Code extension
+│   ├── windows-terminal/    # Windows Terminal color scheme
 │   └── xcode/               # Xcode color theme
 ├── scripts/                 # Port generators and shared helpers
 ├── CONTRIBUTING.md

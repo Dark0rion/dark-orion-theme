@@ -39,6 +39,14 @@ python3 scripts/generate_ghostty_theme.py
 
 It writes `ports/ghostty/DarkOrion`; copy it to `~/.config/ghostty/themes/` and set `theme = DarkOrion` to test it. Both generators share the helpers in `scripts/palette_utils.py`.
 
+The Windows Terminal color scheme:
+
+```bash
+python3 scripts/generate_windows_terminal_theme.py
+```
+
+It writes `ports/windows-terminal/DarkOrion.json`, a fragment file. To test it, run `ports/windows-terminal/install.ps1` (or copy it to `%LOCALAPPDATA%\Microsoft\Windows Terminal\Fragments\DarkOrion\` yourself; `install.ps1 -Uninstall` removes it), restart Windows Terminal and choose **Dark Orion** under Settings → Profiles → Appearance → Color scheme.
+
 The Android Studio / JetBrains color scheme:
 
 ```bash

@@ -1,0 +1,27 @@
+{
+  "schemes": [
+    {
+      "name": "Dark Orion",
+      "background": "#151517",
+      "foreground": "#e0e0e4",
+      "cursorColor": "#7aa2ff",
+      "selectionBackground": "#1b3572",
+      "black": "#3a3a40",
+      "red": "#ff7b8f",
+      "green": "#8ff0b0",
+      "yellow": "#e3b556",
+      "blue": "#7aa2ff",
+      "purple": "#cdbfff",
+      "cyan": "#70ecfb",
+      "white": "#e0e0e4",
+      "brightBlack": "#80808a",
+      "brightRed": "#fda4af",
+      "brightGreen": "#bbf7d0",
+      "brightYellow": "#ecc873",
+      "brightBlue": "#a8c0ff",
+      "brightPurple": "#ddd6fe",
+      "brightCyan": "#a5f3fc",
+      "brightWhite": "#fafafa"
+    }
+  ]
+}
