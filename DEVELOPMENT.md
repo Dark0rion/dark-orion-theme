@@ -131,6 +131,8 @@ Files are written to `assets/branding/`. The default variant also updates `ports
 
 Versioning: the repository has one version, tagged `vX.Y.Z` and following the VS Code extension (`ports/vscode/package.json`). Each port keeps its own number where its store requires one (VS Code, Visual Studio, the JetBrains plugin). While the project is `0.x`, bump the last number for fixes and the middle one for new colors or a new port.
 
+The repository tag is the version of the whole project, not of each port, so a port that did not change keeps its number (for example Visual Studio and the JetBrains plugin can stay at `0.1.0` while the tag is `v0.1.3`). Stores only accept a higher version than the published one and review each upload, so bump a port only when you publish a new build of it. After a change that touches every port (for example a palette change) or a milestone such as `v0.2.0` or `v1.0.0`, publish all of them and align the numbers with the tag.
+
 1. Change the palette or a port, then regenerate (see [Regenerate the theme](#regenerate-the-theme)). The **Check generated files** workflow fails when a generated file is out of sync with `palette/palette.json`.
 2. Bump the version and add a changelog entry in each port that ships a change: `ports/vscode/package.json` + `CHANGELOG.md`, `ports/visual-studio/CHANGELOG.md` and its manifest, `ports/android-studio/plugin/build.gradle.kts`.
 3. Commit and push to `main`. Check that the **Actions** tab is green.
