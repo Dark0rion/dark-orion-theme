@@ -1,0 +1,30 @@
+name: Check generated files
+
+# Fails when a generated port file is out of sync with palette/palette.json.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  generated-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate ports
+        run: |
+          python3 scripts/generate_main_theme.py
+          python3 scripts/generate_xcode_theme.py
+          python3 scripts/generate_ghostty_theme.py
+          python3 scripts/generate_macos_terminal_theme.py
+          python3 scripts/generate_windows_terminal_theme.py
+          python3 scripts/generate_jetbrains_scheme.py
+          python3 scripts/generate_jetbrains_theme_plugin.py
+      - name: Fail if anything changed
+        run: git diff --exit-code

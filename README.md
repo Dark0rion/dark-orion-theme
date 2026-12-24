@@ -11,7 +11,7 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 | Visual Studio Code | Available | [`ports/vscode/`](ports/vscode) |
 | Visual Studio (Windows) | Available | [`ports/visual-studio/`](ports/visual-studio) |
 | Xcode | Available (manual install) | [`ports/xcode/`](ports/xcode) |
-| Android Studio / JetBrains IDEs | Available (manual install) | [`ports/android-studio/`](ports/android-studio) |
+| Android Studio / JetBrains IDEs | Available ([JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37633-dark-orion)) | [`ports/android-studio/`](ports/android-studio) |
 | Ghostty | Available (manual install) | [`ports/ghostty/`](ports/ghostty) |
 | macOS Terminal | Available (manual install) | [`ports/macos-terminal/`](ports/macos-terminal) |
 | iTerm2 | Planned | |
@@ -31,7 +31,7 @@ The theme uses a soft dark neutral background with a clear, role-based color str
 
 **macOS Terminal:** download [`ports/macos-terminal/DarkOrion.terminal`](ports/macos-terminal/DarkOrion.terminal) and double-click it. Details in [`ports/macos-terminal/README.md`](ports/macos-terminal/README.md).
 
-**Android Studio / JetBrains IDEs:** download [`ports/android-studio/DarkOrion.icls`](ports/android-studio/DarkOrion.icls), then go to Settings → Editor → Color Scheme → gear icon → Import Scheme…. Details in [`ports/android-studio/README.md`](ports/android-studio/README.md).
+**Android Studio / JetBrains IDEs:** open **Settings → Plugins → Marketplace**, search for **Dark Orion** and install it, or use the [Marketplace page](https://plugins.jetbrains.com/plugin/37633-dark-orion). The plugin adds the full UI theme (Islands UI) and the editor scheme. To install only the editor scheme, download [`ports/android-studio/DarkOrion.icls`](ports/android-studio/DarkOrion.icls), then go to Settings → Editor → Color Scheme → gear icon → Import Scheme…. Details in [`ports/android-studio/README.md`](ports/android-studio/README.md).
 
 ## Palette
 

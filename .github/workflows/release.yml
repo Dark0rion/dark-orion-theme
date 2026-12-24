@@ -1,0 +1,32 @@
+name: Release
+
+# Runs when a version tag is pushed, for example:  git tag v0.2.0 && git push origin v0.2.0
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the release with the manual-install files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" \
+            --title "Dark Orion $TAG" \
+            --generate-notes \
+            --notes-file .github/release-notes-header.md \
+            ports/xcode/DarkOrion.xccolortheme \
+            ports/ghostty/DarkOrion \
+            ports/macos-terminal/DarkOrion.terminal \
+            ports/windows-terminal/DarkOrion.json \
+            ports/windows-terminal/install.ps1 \
+            ports/android-studio/DarkOrion.icls

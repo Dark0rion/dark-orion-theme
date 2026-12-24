@@ -2,7 +2,11 @@
 
 The Dark Orion editor color scheme for Android Studio. It also works in IntelliJ IDEA, WebStorm, PyCharm and other IDEs built on the IntelliJ platform.
 
-## Install
+## Install from the JetBrains Marketplace (recommended)
+
+In your IDE open **Settings → Plugins → Marketplace**, search for **Dark Orion** and install it, then restart. You can also use the [Marketplace page](https://plugins.jetbrains.com/plugin/37633-dark-orion). Select **Dark Orion** in **Settings → Appearance & Behavior → Appearance → Theme**. The plugin includes the IDE theme and the editor color scheme.
+
+## Install the editor scheme only
 
 1. Download [`DarkOrion.icls`](DarkOrion.icls) (use the download button on the file page, or clone the repository).
 2. In Android Studio, open **Settings** (`⌘,`) → **Editor → Color Scheme**.
@@ -12,11 +16,9 @@ The Dark Orion editor color scheme for Android Studio. It also works in IntelliJ
 
 Pair it with the built-in **Dark** (or Darcula) IDE theme in **Settings → Appearance & Behavior → Appearance**. This is an editor color scheme: it recolors the code, the console and Logcat, not the IDE chrome (panels, tabs, menus).
 
-## Install as a theme (plugin)
+## Build the plugin from source
 
-The `.icls` file only adds an editor color scheme. To get **Dark Orion** in the **Theme** dropdown (Settings → Appearance & Behavior → Appearance), install the plugin in [`plugin/`](plugin), which includes the IDE theme and selects the editor scheme automatically.
-
-Build it once and install it from disk:
+The `.icls` file only adds an editor color scheme. The plugin in [`plugin/`](plugin) adds the IDE theme too. Build it and install it from disk if you do not want to use the Marketplace:
 
 1. Install a JDK 17 or newer (Android Studio's bundled JDK works) and [Gradle](https://gradle.org/install/) (`brew install gradle`).
 2. Build the plugin:

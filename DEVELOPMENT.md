@@ -100,7 +100,7 @@ npm install -g @vscode/vsce
 Then generate the `.vsix` package and install it:
 
 ```bash
-cd vscode
+cd ports/vscode
 vsce package
 code --install-extension dark-orion-theme-0.1.3.vsix
 ```
@@ -126,6 +126,28 @@ python3 scripts/generate_icon.py --name amber --accent "#fbbf24"
 ```
 
 Files are written to `assets/branding/`. The default variant also updates `ports/vscode/images/icon.png` (128 px, required by the VS Code Marketplace, which does not accept SVG). A named variant only writes `dark-orion-<name>-icon-*` files.
+
+## Publish a new version
+
+Versioning: the repository has one version, tagged `vX.Y.Z` and following the VS Code extension (`ports/vscode/package.json`). Each port keeps its own number where its store requires one (VS Code, Visual Studio, the JetBrains plugin). While the project is `0.x`, bump the last number for fixes and the middle one for new colors or a new port.
+
+1. Change the palette or a port, then regenerate (see [Regenerate the theme](#regenerate-the-theme)). The **Check generated files** workflow fails when a generated file is out of sync with `palette/palette.json`.
+2. Bump the version and add a changelog entry in each port that ships a change: `ports/vscode/package.json` + `CHANGELOG.md`, `ports/visual-studio/CHANGELOG.md` and its manifest, `ports/android-studio/plugin/build.gradle.kts`.
+3. Commit and push to `main`. Check that the **Actions** tab is green.
+4. Publish to the stores that changed:
+   - **VS Code:** `cd ports/vscode && vsce package`, then upload the `.vsix` at [marketplace.visualstudio.com/manage](https://marketplace.visualstudio.com/manage) (publisher `JoshueDev`). Push to GitHub **before** uploading, so the README images resolve.
+   - **Visual Studio:** see [Visual Studio theme](#visual-studio-theme).
+   - **JetBrains:** `cd ports/android-studio/plugin && gradle buildPlugin`, then upload `build/distributions/dark-orion-<version>.zip` at the [plugin page](https://plugins.jetbrains.com/plugin/37633-dark-orion/edit) (each update goes through review).
+5. Create the GitHub release by pushing a tag:
+
+   ```bash
+   git tag v0.1.3
+   git push origin v0.1.3
+   ```
+
+   The **Release** workflow creates the release with the manual-install files (Xcode, Ghostty, macOS Terminal, Windows Terminal and the JetBrains `.icls`), the install links from [`.github/release-notes-header.md`](.github/release-notes-header.md) and the generated list of changes. The tag must point to a commit that is already on `main`. Store builds (`.vsix`, plugin zip) are not attached on purpose, since the stores distribute and update them.
+
+If a store link or a manual-install file changes, update `.github/release-notes-header.md` and `.github/workflows/release.yml`.
 
 ## Changelog
 
